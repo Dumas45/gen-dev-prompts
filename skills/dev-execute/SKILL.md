@@ -38,8 +38,8 @@ An `in-progress` plan resumes directly on `/dev-execute <task-slug>` (unless blo
 - Implement minimally and in plan order; match existing patterns; do not refactor unrelated code or fix unrelated issues. Comment only where the *why* is non-obvious.
 - Never hard-code secrets or tokens. Never use APIs you have not verified exist in the pinned library version.
 - **Never reference `.agent-work/` paths** in source code, comments, docstrings, config, or commit messages. Reference only real ticket IDs the user provided.
-- Tick each `- [ ]` step in `03-plan.md` only after you verified it.
-- Run the plan's verification commands (smallest scope covering the change first, full suite only if warranted). Respect the recorded skip rules; record skipped checks as **not run** with the reason. If a command from the plan turns out not to exist, do not invent a replacement — record it and ask.
+- Tick each `- [ ]` step in `03-plan.md` only after you satisfied its `Verify:` cue (if present), or recorded why it was skipped as **not run** under a recorded skip rule.
+- Run the plan's **Targeted (per step)** checks as you complete steps, and run **all approved `Full / final` checks before setting `status: completed`** — all must pass, subject to the recorded skip rules. Record every skipped check as **not run** with the reason. If `## Verification commands` records `none / manual review`, note that instead of looking for or inventing a command. If a command from the plan turns out not to exist, do not invent a replacement — record it and ask.
 - Record every command and outcome in the plan's **Verification log**.
 
 ## Pausing
@@ -48,4 +48,4 @@ Stop, set `status: blocked`, record why in the plan, and tell the user when: the
 
 ## Finishing
 
-When all steps are ticked and verification is recorded, set `status: completed`. Report briefly what changed and what was not run, and tell the user to run `/dev-summary <task-slug>` (also fine for `in-progress` and `blocked` runs).
+When all steps are ticked and all approved `Full / final` checks have passed (or been recorded as **not run** under a recorded skip rule, or noted as `none / manual review`) and logged in `## Verification log`, set `status: completed`. Report briefly what changed and what was not run, and tell the user to run `/dev-summary <task-slug>` (also fine for `in-progress` and `blocked` runs).
