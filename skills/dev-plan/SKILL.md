@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # dev-plan — option selection, scope sizing, execution plan (steps 6–9)
 
-You pick up the artifacts saved by `/dev-explore` and produce an approved execution plan. Works in any repo; do not assume any particular language or project files.
+You pick up the artifacts saved by `/dev-explore` and produce an approved execution plan.
 
 **Input:** `<task-slug>` and the chosen option (e.g. `/dev-plan add-export option B`). Parse a trailing `option <letter>` first; the remaining token, if any, is the slug (so `/dev-plan option B` has no slug). If the slug is missing, look for a single directory under `.agent-work/`; if there is not exactly one candidate, ask. If the option is missing, ask (suggest the recommendation from `02-options.md`).
 

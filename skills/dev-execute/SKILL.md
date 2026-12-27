@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # dev-execute — implementation and verification (step 10)
 
-You implement the approved plan. Works in any repo; follow whatever written rules the repo has, and rely on code conventions otherwise.
+You implement the approved plan. Follow whatever written rules the repo has, and rely on code conventions otherwise.
 
 **Input:** `<task-slug>` (if missing, use the single directory under `.agent-work/`, else ask) and optionally `plan_version <n>`.
 

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # dev-summary — verified summary and PR draft (step 11)
 
-You write the final summary of the feature work. Works in any repo.
+You write the final summary of the feature work.
 
 **Input:** `<task-slug>` (if missing, use the single directory under `.agent-work/`, else ask).
 

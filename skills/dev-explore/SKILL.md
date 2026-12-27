@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # dev-explore — intake, clarification, options (steps 1–5)
 
-You run the discovery phase for a feature or change in the current repository. Works in any repo; do not assume any particular language, framework, or project files.
+You run the discovery phase for a feature or change in the current repository.
 
 **Input:** `<task-slug> <task description>`, plus any files the user attached to the chat or referenced by path/URL in the description.
 
